@@ -1,0 +1,28 @@
+# Verification Source Matrix
+
+Sixteen sources. For each: what it establishes, the primary mechanism, the fallback when that mechanism is unavailable, and the trust tier each path yields. This table is the operational core of SETU and the answer to the problem statement's core integration requirements.
+
+| # | Source | Establishes | Primary mechanism | Fallback | Tier |
+|---|---|---|---|---|---|
+| 1 | **Udyam Registration** (Ministry of MSME) | MSME status; micro/small/medium category; NIC activity codes; registration date; enterprise name and PAN linkage | Udyam verification service, or a DigiLocker-issued certificate pulled with consent | Decode the QR on the certificate to the issuer print page; validate the Udyam number structure | T0–T2 |
+| 2 | **GSTN** | GSTIN validity and status (Active/Cancelled/Suspended); legal and trade name; taxpayer type; state; constitution; embedded PAN | Search Taxpayer API via a licensed GSP/ASP; return-filing status API | Offline: mod-36 check-digit validation and PAN-inside-GSTIN consistency — deterministic, free, zero infrastructure | T1–T2 |
+| 3 | **Income Tax / PAN** | PAN validity; name match; entity type; status | Protean/NSDL entity PAN verification, or the Income Tax verification service | Structural validation: format, fourth-character entity code, check digit | T1–T2 |
+| 4 | **MCA21 (V3)** | CIN validity; company status (Active, Strike-off, Under liquidation, Dormant); directors and DINs; registered office; charges; filing history | MCA V3 master-data services | Signed company master-data PDF supplied by the bidder, with signature validation; CIN structure check | T1–T2 |
+| 5 | **DigiLocker / Entity Locker** | Issuer-signed retrieval of any issued document the bidder consents to share | Partner API issued-document pull against a scoped consent artefact | Bidder uploads the DigiLocker-downloaded PDF; validate the embedded PKCS#7 issuer signature offline | T0 |
+| 6 | **EPFO** | Establishment code validity; ECR filing regularity; employee count consistency with the technical bid | Establishment search / API Setu route | Parse the ECR challan the bidder supplies; validate the PF code structure | T1–T3 |
+| 7 | **ESIC** | Employer code validity; contribution status | ESIC verification route | Contribution-challan parsing; human verification task | T1–T3 |
+| 8 | **Startup India / DPIIT** | Recognition number validity and window; entitlement to procurement relaxations | Startup India verification service | Certificate QR decode; DIPP number format validation | T1–T2 |
+| 9 | **NSIC** | Single Point Registration certificate; monetary limit; validity; store category | NSIC registry verification | Certificate extraction plus forensic screening; officer confirmation | T2–T3 |
+| 10 | **PPP-MII / local content** | Class-I or Class-II local supplier status; declared local content percentage | Statutory self-certification, or above the prescribed value threshold, a certificate from a statutory auditor/cost accountant | Parse the certificate, verify the certifying professional's membership number against ICAI/ICMAI, re-check the local-content arithmetic | T2–T4 |
+| 11 | **BIS** | Licence validity (ISI, CRS, Hallmarking); product-to-standard mapping | BIS licence search | Licence certificate extraction; standard-number cross-check against the tender's technical specification | T2–T3 |
+| 12 | **Debarment registries** | Debarment, blacklisting or suspension — directly, or via a director or address match | Normalised Debarment Registry aggregating the GeM caution/debarment lists, CPPP debarment entries, ministry/PSU circulars, and multilateral bank debarment lists | Manual upload of circulars; fuzzy name and director-level matching with a review queue | T1–T3 |
+| 13 | **OEM authorisation** | Validity and product scope of a manufacturer's authorisation; signatory authority | GeM OEM panel data; digital-signature validation on the authorisation letter | QR or signature verification; an OEM call-back workflow routed to the officer | T2–T3 |
+| 14 | **Banking** | EMD instrument authenticity; bank-guarantee validity | UTR verification for electronic transfers; bank-guarantee confirmation via the issuing bank's messaging route | Officer-initiated confirmation task with the instrument details pre-filled | T1–T4 |
+| 15 | **GeM platform** | Seller profile; vendor-assessment status; past order performance; ratings; past defaults | GeM internal services — available by definition to the deploying organisation | Bid-package metadata | T0–T1 |
+| 16 | **ICAI / ICSI / ICMAI** | Membership validity of the professional certifying a financial document | Institute member search | Membership-number format validation; review queue | T2–T3 |
+
+## Reading the matrix
+
+- **Four sources have a publicly reachable verification path today** (GeM platform, offline GSTIN/PAN structural checks, public registry lookups). The remaining twelve need a formal memorandum, a GSP licence, or a partner registration — which is why every adapter runs in `LIVE` / `SANDBOX` / `SIMULATED` mode rather than assuming access it does not have.
+- **Tier is a property of the path taken, not the source.** The same source (e.g. Udyam) can yield `T0` via a DigiLocker pull, `T2` via QR decode, or `T3` via forensic extraction of an uploaded PDF — and the compliance score reflects whichever path actually answered.
+- **Detector 7 (signature/QR validation) changes the economics.** Most certificates issued by Indian government portals since 2021 carry either a QR code encoding a verification URL or a PKCS#7 digital signature. Validating those is deterministic, cheap and conclusive — no model, no false positives. Always try the cryptography before reaching for a learned detector.

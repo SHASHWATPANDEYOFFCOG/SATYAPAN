@@ -1,0 +1,42 @@
+# Compliance Rule Language (CRL) — statutory rule
+# Eligibility lives here as versioned, effective-dated data, not as application logic.
+# A statutory change is a pull request against this file, reviewable by a policy
+# officer who is not a programmer — never a deployment.
+
+id: STAT.MSME.UDYAM_VALID
+version: 3
+title: "Udyam registration valid and category claimed matches register"
+
+authority:
+  instrument: "MSMED Act 2006; MSME Notification S.O. 2119(E) dated 26-06-2020"
+  gem_gtc_clause: "4.2"
+
+effective:
+  from: "2020-07-01"
+  to: null
+
+class: MANDATORY_IF_CLAIMED   # binds only if the bidder claims MSE benefit
+applies_when: 'bid.claims.exists(c, c == "MSE_PREFERENCE")'
+
+requires_facts:
+  - { type: UDYAM_STATUS,   min_tier: T2 }
+  - { type: UDYAM_CATEGORY, min_tier: T2 }
+
+predicate: |
+  facts.UDYAM_STATUS.value == "ACTIVE"
+  && facts.UDYAM_CATEGORY.value == bid.claims_detail.mse_category
+  && facts.UDYAM_STATUS.valid_from <= ctx.as_of
+
+on_indeterminate: RAISE_EXCEPTION   # never auto-fail
+hard_fail_min_tier: T1              # asymmetry principle — see docs/SCORING.md
+weight: 8
+
+explain:
+  satisfied: >-
+    Udyam {{facts.UDYAM_STATUS.reg_no}} is ACTIVE and registered as
+    {{facts.UDYAM_CATEGORY.value}}, matching the claimed category.
+  not_satisfied: >-
+    Claimed {{bid.claims_detail.mse_category}} but the Udyam register
+    records {{facts.UDYAM_CATEGORY.value}} as of {{ctx.as_of}}.
+  indeterminate: >-
+    Udyam status could not be established: {{facts.UDYAM_STATUS.degraded_reason}}.

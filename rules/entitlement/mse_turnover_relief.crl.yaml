@@ -1,0 +1,37 @@
+# Compliance Rule Language (CRL) — entitlement rule
+# Entitlement rules run BEFORE eligibility rules and mark the named requirements
+# NOT_APPLICABLE with the exemption cited, whether or not the bidder claimed it.
+# This is what rescues a compliant micro-enterprise that never knew it qualified
+# for relief — see README.md "It protects honest bidders" and docs/SCORING.md
+# worked example.
+
+id: ENTITLE.MSE.TURNOVER_RELIEF
+version: 2
+title: "Micro/small enterprises are relieved of prior-turnover and prior-experience criteria"
+
+authority:
+  instrument: "General Financial Rules 2017; MSE procurement policy"
+
+effective:
+  from: "2017-03-08"
+  to: null
+
+class: ENTITLEMENT
+applies_when: "true"
+
+requires_facts:
+  - { type: UDYAM_STATUS, min_tier: T2 }
+
+predicate: |
+  facts.UDYAM_STATUS.value == "ACTIVE"
+  && facts.UDYAM_CATEGORY.value in ["MICRO", "SMALL"]
+
+grants_exemption_from:
+  - TENDER.FIN.PRIOR_TURNOVER
+  - TENDER.EXP.PRIOR_EXPERIENCE
+
+explain:
+  satisfied: >-
+    Prior-turnover and prior-experience criteria are not applicable: bidder
+    is a registered {{facts.UDYAM_CATEGORY.value}} enterprise and is entitled
+    to relief. This relief was not claimed by the bidder.

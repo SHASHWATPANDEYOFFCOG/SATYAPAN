@@ -1,0 +1,36 @@
+# Compliance Rule Language (CRL) — statutory rule
+
+id: STAT.INTEGRITY.NOT_DEBARRED
+version: 2
+title: "Bidder, and its directors/proprietors, do not appear on any debarment registry"
+
+authority:
+  instrument: "General Financial Rules 2017, Rule 151; CVC Office Memoranda on blacklisting"
+  gem_gtc_clause: "5.4"
+
+effective:
+  from: "2017-03-08"
+  to: null
+
+class: MANDATORY_STATUTORY
+applies_when: "true"
+
+requires_facts:
+  - { type: DEBARMENT_CHECK, min_tier: T1 }
+
+predicate: |
+  facts.DEBARMENT_CHECK.value == "NOT_LISTED"
+
+on_indeterminate: RAISE_EXCEPTION
+hard_fail_min_tier: T1
+weight: 10
+
+explain:
+  satisfied: >-
+    Not present on any of {{facts.DEBARMENT_CHECK.registries_checked}}
+    debarment/caution registries as of {{ctx.as_of}}.
+  not_satisfied: >-
+    Bidder or an associated director/address matched an active debarment
+    entry: {{facts.DEBARMENT_CHECK.match_detail}}.
+  indeterminate: >-
+    Debarment check could not be completed: {{facts.DEBARMENT_CHECK.degraded_reason}}.

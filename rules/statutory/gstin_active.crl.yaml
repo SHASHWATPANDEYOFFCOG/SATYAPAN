@@ -1,0 +1,40 @@
+# Compliance Rule Language (CRL) — statutory rule
+
+id: STAT.TAX.GSTIN_ACTIVE
+version: 2
+title: "GSTIN is active as of the bid submission date, with structurally valid check digits"
+
+authority:
+  instrument: "Central Goods and Services Tax Act, 2017; GeM General Terms & Conditions"
+  gem_gtc_clause: "3.1"
+
+effective:
+  from: "2017-07-01"
+  to: null
+
+class: MANDATORY_STATUTORY
+applies_when: "true"
+
+requires_facts:
+  - { type: GSTIN_STATUS, min_tier: T2 }
+
+predicate: |
+  facts.GSTIN_STATUS.checksum_valid == true
+  && facts.GSTIN_STATUS.pan_match == true
+  && facts.GSTIN_STATUS.value == "ACTIVE"
+  && facts.GSTIN_STATUS.valid_from <= ctx.as_of
+  && (facts.GSTIN_STATUS.valid_to == null || facts.GSTIN_STATUS.valid_to > ctx.as_of)
+
+on_indeterminate: RAISE_EXCEPTION
+hard_fail_min_tier: T1
+weight: 10
+
+explain:
+  satisfied: >-
+    GSTIN {{facts.GSTIN_STATUS.gstin}} is Active as of {{ctx.as_of}};
+    checksum and PAN-embedding both verified.
+  not_satisfied: >-
+    GSTIN {{facts.GSTIN_STATUS.gstin}} was not Active on the bid submission
+    date, or failed structural validation.
+  indeterminate: >-
+    GSTIN status could not be established: {{facts.GSTIN_STATUS.degraded_reason}}.
