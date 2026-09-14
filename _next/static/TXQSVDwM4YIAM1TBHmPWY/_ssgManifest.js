@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Ftenders\u002F[tenderId]","\u002Ftenders\u002F[tenderId]\u002Frelationships"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
