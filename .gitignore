@@ -29,3 +29,6 @@ desktop.ini
 # Logs
 *.log
 .claude/
+
+# Keep the documented example env file tracked
+!.env.example
