@@ -1,3 +1,5 @@
+'use client';
+
 import type { BidderSummary, RiskLevel } from '@/types/domain';
 import { cn } from '@/lib/cn';
 

@@ -7,7 +7,7 @@ import type { Config } from 'tailwindcss';
  * first-class because they are the same token names with different values.
  */
 export default {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -16,6 +16,7 @@ export default {
           DEFAULT: 'var(--surface)',
           2: 'var(--surface-2)',
           elevated: 'var(--surface-elevated)',
+          hover: 'var(--surface-hover)',
         },
         text: {
           primary: 'var(--text-primary)',
@@ -60,6 +61,22 @@ export default {
           soft: 'var(--info-soft)',
           border: 'var(--info-border)',
         },
+        // AI appears only where a model actually acted, so the officer can
+        // always tell the difference between a rule and a suggestion.
+        ai: {
+          DEFAULT: 'var(--ai)',
+          2: 'var(--ai-2)',
+          soft: 'var(--ai-soft)',
+          border: 'var(--ai-border)',
+        },
+        series: {
+          1: 'var(--series-1)',
+          2: 'var(--series-2)',
+          3: 'var(--series-3)',
+          4: 'var(--series-4)',
+          5: 'var(--series-5)',
+          6: 'var(--series-6)',
+        },
         // Trust tiers: a five-step authority scale. Always paired with a
         // text label in TierBadge — colour never carries this alone.
         tier: {
@@ -71,10 +88,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter var', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         // Identifiers, hashes, timestamps and system states are mono.
         // It is part of the voice: it makes data read as data.
-        mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+        mono: ['var(--font-mono)', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
         display: ['3.25rem', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '600' }],
@@ -101,12 +118,12 @@ export default {
         32: '128px',
       },
       borderRadius: {
-        sm: '8px',
-        DEFAULT: '12px',
-        md: '12px',
-        lg: '16px',
-        xl: '20px',
-        '2xl': '24px',
+        sm: 'var(--radius-sm)',
+        DEFAULT: 'var(--radius-md)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+        '2xl': 'var(--radius-2xl)',
       },
       transitionDuration: {
         fast: '150ms',
@@ -119,23 +136,46 @@ export default {
         move: 'cubic-bezier(0.4, 0, 0.2, 1)',
       },
       boxShadow: {
-        card: 'var(--shadow-card)',
-        elevated: 'var(--shadow-elevated)',
-        overlay: 'var(--shadow-overlay)',
+        sm: 'var(--shadow-sm)',
+        card: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
+        elevated: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
+        overlay: 'var(--shadow-lg)',
       },
       keyframes: {
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(6px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'fade-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        'slide-in-right': {
+          from: { opacity: '0', transform: 'translateX(16px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
         'pulse-soft': {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.45' },
         },
+        // The leading edge of a live series: a point that just arrived.
+        'ping-soft': {
+          '0%': { transform: 'scale(1)', opacity: '0.7' },
+          '75%, 100%': { transform: 'scale(2.4)', opacity: '0' },
+        },
+        shimmer: {
+          '100%': { transform: 'translateX(100%)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'fade-in': 'fade-in 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'slide-in-right': 'slide-in-right 250ms cubic-bezier(0.16, 1, 0.3, 1)',
         'pulse-soft': 'pulse-soft 2s ease-in-out infinite',
+        'ping-soft': 'ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+        shimmer: 'shimmer 1.8s infinite',
       },
     },
   },

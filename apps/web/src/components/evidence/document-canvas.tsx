@@ -1,3 +1,5 @@
+'use client';
+
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import type { BBox, ExtractedField, ForensicReport, SatyapanDocument } from '@/types/domain';
 import { cn } from '@/lib/cn';

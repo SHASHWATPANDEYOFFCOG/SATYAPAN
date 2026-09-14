@@ -5,7 +5,7 @@ import { LiveRepository } from './live-repository';
 export type DataMode = 'demo' | 'live';
 
 export const DATA_MODE: DataMode =
-  (import.meta.env.VITE_DATA_MODE as DataMode | undefined) ?? 'demo';
+  (process.env.NEXT_PUBLIC_DATA_MODE as DataMode | undefined) ?? 'demo';
 
 /**
  * The single switch. `demo` runs the seeded universe with no backend at all;

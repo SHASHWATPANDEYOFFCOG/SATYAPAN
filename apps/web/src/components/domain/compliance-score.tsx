@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowUpRight } from 'lucide-react';
 import type { ComplianceScore } from '@/types/domain';
 import { cn } from '@/lib/cn';

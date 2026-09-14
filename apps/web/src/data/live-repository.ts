@@ -25,8 +25,8 @@ import type {
 import type { DecisionInput, SatyapanRepository } from './repository';
 import { RepositoryError } from './repository';
 
-const BASE = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
-const SSE = import.meta.env.VITE_SSE_URL ?? `${BASE}/verifications/stream`;
+const BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? '/api/v1';
+const SSE = process.env.NEXT_PUBLIC_SSE_URL ?? `${BASE}/verifications/stream`;
 
 interface ApiErrorEnvelope {
   code?: string;

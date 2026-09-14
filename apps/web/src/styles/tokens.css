@@ -1,122 +1,27 @@
 /**
- * SATYAPAN design tokens.
+ * SATYAPAN design tokens — Neo Architectural.
  *
- * This is the only file in the application that contains a raw colour value.
- * Light is the default (procurement officers work in lit offices and print
- * these screens); dark is equally complete. Both are driven by the same token
- * names, so retheming the entire product is an edit to this file alone.
+ * The only file in the application holding a raw colour value. Retheming the
+ * entire product is an edit here; no component references a hex.
+ *
+ * Dark is the product's identity: an evidence console read for hours in a
+ * procurement office. Light is equally complete and is not an afterthought —
+ * these screens get printed into procurement files and attached to CVC
+ * replies, and a dark-only tool would be useless the moment it left the screen.
  *
  * Every colour that carries meaning — trust tier, rule outcome, matrix cell —
- * is ALSO encoded with a shape, icon or text label in the component that uses
- * it. These screens must survive being photocopied into a procurement file and
- * must read correctly for a colour-blind officer. Colour never carries meaning
- * on its own anywhere in this product.
+ * is ALSO encoded with a shape, icon or text label by the component that uses
+ * it. Colour never carries meaning alone anywhere in this product.
  */
 
-:root {
-  /* ---- Surfaces: light (off-white base, never glaring pure white) ---- */
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --surface-elevated: #ffffff; /* lifts with shadow, not with colour */
-
-  --text-primary: #0a0b0d;
-  --text-secondary: #3f4149;
-  --text-muted: #6b6e76;
-  --text-faint: #8a8d95;
-
-  --border: rgba(9, 10, 13, 0.08);
-  --border-strong: rgba(9, 10, 13, 0.12);
-  --border-stronger: rgba(9, 10, 13, 0.18);
-
-  /* ---- Accent: one committed brand colour, Electric Indigo ----
-     Light theme takes the deeper, more saturated step so small text and
-     1px borders keep honest contrast on white. */
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
-  --accent-border: #c7d2fe;
-  --accent-fg: #ffffff;
-
-  /* Saffron is reserved — semantic highlight only, never a second brand
-     colour. It carries the Indian register the dossier identity leans on. */
-  --saffron: #c2410c;
-  --saffron-soft: #fff7ed;
-  --saffron-border: #fed7aa;
-
-  /* ---- Semantic status ---- */
-  --success: #15803d;
-  --success-soft: #f0fdf4;
-  --success-border: #bbf7d0;
-
-  --warning: #a16207;
-  --warning-soft: #fefce8;
-  --warning-border: #fde68a;
-
-  --danger: #b91c1c;
-  --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
-
-  --info: #1d4ed8;
-  --info-soft: #eff6ff;
-  --info-border: #bfdbfe;
-
-  /* ---- Trust tiers: T0 authoritative → T4 self-declared ----
-     A five-step descent in authority. Read with the TierBadge label, always. */
-  --tier-0: #0f766e;
-  --tier-1: #1d4ed8;
-  --tier-2: #a16207;
-  --tier-3: #c2410c;
-  --tier-4: #9f1239;
-
-  --tier-0-soft: #f0fdfa;
-  --tier-1-soft: #eff6ff;
-  --tier-2-soft: #fefce8;
-  --tier-3-soft: #fff7ed;
-  --tier-4-soft: #fff1f2;
-
-  /* ---- Compliance x Risk matrix: action encoding, not verdict encoding.
-     Each cell is also captioned with its action word. ---- */
-  --cell-proceed: #dcfce7;
-  --cell-clarify: #fef9c3;
-  --cell-review: #ffedd5;
-  --cell-escalate: #fecaca;
-  --cell-vigilance: #b91c1c;
-  --cell-vigilance-fg: #ffffff;
-  --cell-empty: var(--surface-2);
-
-  /* ---- Data series: colour-blind-safe categorical set.
-     Series are additionally distinguished by dash, marker or direct label. ---- */
-  --series-1: #4f46e5;
-  --series-2: #0f766e;
-  --series-3: #c2410c;
-  --series-4: #7c3aed;
-  --series-5: #0369a1;
-  --series-6: #a16207;
-
-  /* ---- Depth ---- */
-  --shadow-card: 0 1px 2px rgba(9, 10, 13, 0.04), 0 1px 3px rgba(9, 10, 13, 0.06);
-  --shadow-elevated: 0 4px 12px rgba(9, 10, 13, 0.08), 0 2px 4px rgba(9, 10, 13, 0.04);
-  --shadow-overlay: 0 16px 48px rgba(9, 10, 13, 0.18), 0 4px 12px rgba(9, 10, 13, 0.08);
-
-  --glass: rgba(255, 255, 255, 0.82);
-
-  /* ---- Motion ---- */
-  --motion-fast: 150ms;
-  --motion-normal: 250ms;
-  --motion-emphasis: 400ms;
-  --motion-complex: 650ms;
-  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
-
-  color-scheme: light;
-}
-
+:root,
 [data-theme='dark'] {
+  /* ---- Architectural surfaces ---- */
   --bg: #07080a;
   --surface: #0f1115;
   --surface-2: #16181f;
   --surface-elevated: #1b1e27;
+  --surface-hover: #202430;
 
   --text-primary: #ffffff;
   --text-secondary: #e4e4e7;
@@ -127,64 +32,187 @@
   --border-strong: rgba(255, 255, 255, 0.12);
   --border-stronger: rgba(255, 255, 255, 0.18);
 
-  /* The lighter indigo step: what pops on near-black glares on white. */
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
+  /* ---- One dominant brand accent: Electric Indigo ----
+     Everything else is semantic or data. No rainbow UI. */
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
   --accent-soft: rgba(99, 102, 241, 0.14);
-  --accent-border: rgba(129, 140, 248, 0.32);
-  --accent-fg: #0a0b0d;
+  --accent-border: rgba(129, 140, 248, 0.34);
+  --accent-fg: #ffffff;
+  --accent-rgb: 99, 102, 241;
 
-  --saffron: #fb923c;
-  --saffron-soft: rgba(249, 115, 22, 0.12);
-  --saffron-border: rgba(251, 146, 60, 0.3);
+  /* Saffron carries the Indian register the dossier identity leans on.
+     Semantic highlight only — never a second brand colour. */
+  --saffron: #f97316;
+  --saffron-soft: rgba(249, 115, 22, 0.13);
+  --saffron-border: rgba(251, 146, 60, 0.32);
 
-  --success: #4ade80;
-  --success-soft: rgba(34, 197, 94, 0.12);
-  --success-border: rgba(74, 222, 128, 0.28);
+  /* ---- Semantic status ---- */
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.13);
+  --success-border: rgba(74, 222, 128, 0.3);
 
-  --warning: #fbbf24;
-  --warning-soft: rgba(245, 158, 11, 0.12);
-  --warning-border: rgba(251, 191, 36, 0.28);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.13);
+  --warning-border: rgba(251, 191, 36, 0.3);
 
-  --danger: #f87171;
-  --danger-soft: rgba(239, 68, 68, 0.12);
-  --danger-border: rgba(248, 113, 113, 0.3);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.13);
+  --danger-border: rgba(248, 113, 113, 0.32);
 
-  --info: #60a5fa;
-  --info-soft: rgba(59, 130, 246, 0.12);
-  --info-border: rgba(96, 165, 250, 0.28);
+  --info: #3b82f6;
+  --info-soft: rgba(59, 130, 246, 0.13);
+  --info-border: rgba(96, 165, 250, 0.3);
 
+  /* AI has its own restrained register — violet into cyan. It appears only
+     where a model actually acted, so the officer can always tell. */
+  --ai: #a855f7;
+  --ai-2: #06b6d4;
+  --ai-soft: rgba(168, 85, 247, 0.13);
+  --ai-border: rgba(192, 132, 252, 0.32);
+
+  /* ---- Trust tiers: T0 authoritative → T4 self-declared ---- */
   --tier-0: #2dd4bf;
   --tier-1: #60a5fa;
   --tier-2: #fbbf24;
   --tier-3: #fb923c;
   --tier-4: #fb7185;
-
   --tier-0-soft: rgba(45, 212, 191, 0.12);
   --tier-1-soft: rgba(96, 165, 250, 0.12);
   --tier-2-soft: rgba(251, 191, 36, 0.12);
   --tier-3-soft: rgba(251, 146, 60, 0.12);
   --tier-4-soft: rgba(251, 113, 133, 0.12);
 
+  /* ---- Compliance × Risk matrix: action encoding, not verdict encoding ---- */
   --cell-proceed: rgba(34, 197, 94, 0.22);
   --cell-clarify: rgba(245, 158, 11, 0.2);
   --cell-review: rgba(249, 115, 22, 0.22);
   --cell-escalate: rgba(239, 68, 68, 0.26);
   --cell-vigilance: #b91c1c;
   --cell-vigilance-fg: #ffffff;
+  --cell-empty: var(--surface-2);
 
-  --series-1: #818cf8;
-  --series-2: #2dd4bf;
-  --series-3: #fb923c;
-  --series-4: #c4b5fd;
-  --series-5: #38bdf8;
-  --series-6: #fbbf24;
+  /* ---- Data series: colour-blind-safe, distinguishable in both themes.
+     Series also carry dash, marker or direct label — never colour alone. ---- */
+  --series-1: #6366f1;
+  --series-2: #06b6d4;
+  --series-3: #f97316;
+  --series-4: #a855f7;
+  --series-5: #22c55e;
+  --series-6: #f59e0b;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.7);
+  /* ---- Depth ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --glass: rgba(15, 17, 21, 0.72);
 
-  --glass: rgba(15, 17, 21, 0.82);
+  /* ---- Radius: architectural, not pill-shaped ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* ---- Motion ---- */
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-emphasis: 400ms;
+  --motion-slow: 650ms;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Ambient field. Composed in layers by <AmbientField>. ---- */
+  --ambient-1: rgba(99, 102, 241, 0.16);
+  --ambient-2: rgba(6, 182, 212, 0.09);
+  --grid-line: rgba(255, 255, 255, 0.028);
 
   color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-elevated: #ffffff;
+  --surface-hover: #eceff4;
+
+  --text-primary: #0a0b0d;
+  --text-secondary: #3f4149;
+  --text-muted: #6b6e76;
+  --text-faint: #8a8d95;
+
+  --border: rgba(9, 10, 13, 0.09);
+  --border-strong: rgba(9, 10, 13, 0.13);
+  --border-stronger: rgba(9, 10, 13, 0.2);
+
+  /* The deeper step: what pops on near-black glares on white, and 1px
+     borders and small text need real contrast to stay honest. */
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.28);
+  --accent-fg: #ffffff;
+  --accent-rgb: 79, 70, 229;
+
+  --saffron: #c2410c;
+  --saffron-soft: rgba(194, 65, 12, 0.08);
+  --saffron-border: rgba(194, 65, 12, 0.26);
+
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.08);
+  --success-border: rgba(21, 128, 61, 0.26);
+
+  --warning: #a16207;
+  --warning-soft: rgba(161, 98, 7, 0.08);
+  --warning-border: rgba(161, 98, 7, 0.26);
+
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.07);
+  --danger-border: rgba(185, 28, 28, 0.26);
+
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.08);
+  --info-border: rgba(29, 78, 216, 0.26);
+
+  --ai: #7e22ce;
+  --ai-2: #0e7490;
+  --ai-soft: rgba(126, 34, 206, 0.08);
+  --ai-border: rgba(126, 34, 206, 0.26);
+
+  --tier-0: #0f766e;
+  --tier-1: #1d4ed8;
+  --tier-2: #a16207;
+  --tier-3: #c2410c;
+  --tier-4: #9f1239;
+  --tier-0-soft: rgba(15, 118, 110, 0.08);
+  --tier-1-soft: rgba(29, 78, 216, 0.08);
+  --tier-2-soft: rgba(161, 98, 7, 0.08);
+  --tier-3-soft: rgba(194, 65, 12, 0.08);
+  --tier-4-soft: rgba(159, 18, 57, 0.08);
+
+  --cell-proceed: #dcfce7;
+  --cell-clarify: #fef9c3;
+  --cell-review: #ffedd5;
+  --cell-escalate: #fecaca;
+  --cell-vigilance: #b91c1c;
+  --cell-vigilance-fg: #ffffff;
+
+  --series-1: #4f46e5;
+  --series-2: #0e7490;
+  --series-3: #c2410c;
+  --series-4: #7e22ce;
+  --series-5: #15803d;
+  --series-6: #a16207;
+
+  --shadow-sm: 0 1px 2px rgba(9, 10, 13, 0.05), 0 1px 3px rgba(9, 10, 13, 0.06);
+  --shadow-md: 0 4px 12px rgba(9, 10, 13, 0.08);
+  --shadow-lg: 0 16px 48px rgba(9, 10, 13, 0.16);
+  --glass: rgba(255, 255, 255, 0.78);
+
+  --ambient-1: rgba(79, 70, 229, 0.07);
+  --ambient-2: rgba(14, 116, 144, 0.05);
+  --grid-line: rgba(9, 10, 13, 0.035);
+
+  color-scheme: light;
 }

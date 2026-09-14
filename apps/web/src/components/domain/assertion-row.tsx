@@ -1,3 +1,5 @@
+'use client';
+
 import { FileText, Gift, UserRound } from 'lucide-react';
 import type { Assertion, Fact } from '@/types/domain';
 import { cn } from '@/lib/cn';

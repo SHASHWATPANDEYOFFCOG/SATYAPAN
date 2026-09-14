@@ -1,3 +1,5 @@
+'use client';
+
 import * as Select from '@radix-ui/react-select';
 import { Check, ChevronDown } from 'lucide-react';
 import type { DecisionAction, ReasonCode } from '@/types/domain';

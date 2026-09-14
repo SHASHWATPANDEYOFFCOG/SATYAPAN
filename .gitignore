@@ -32,3 +32,6 @@ desktop.ini
 
 # Keep the documented example env file tracked
 !.env.example
+out/
+.next/
+next-env.d.ts

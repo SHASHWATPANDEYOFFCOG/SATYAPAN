@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import type { Core } from 'cytoscape';
 import type { GraphEdge, RelationshipGraph } from '@/types/domain';

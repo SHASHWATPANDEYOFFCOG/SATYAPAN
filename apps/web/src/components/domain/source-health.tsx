@@ -1,3 +1,5 @@
+'use client';
+
 import { AlertCircle, CheckCircle2, CircleDashed, UserRound, XCircle } from 'lucide-react';
 import type { SourceHealth, SourceStatus, VerificationRun } from '@/types/domain';
 import { cn } from '@/lib/cn';

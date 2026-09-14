@@ -1,3 +1,5 @@
+'use client';
+
 import { ShieldOff, ShieldCheck } from 'lucide-react';
 import type { CrossDocCheck, ForensicReport } from '@/types/domain';
 import { cn } from '@/lib/cn';
