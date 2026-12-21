@@ -8,7 +8,8 @@
 [![SIH 2026](https://img.shields.io/badge/Smart%20India%20Hackathon-2026-FF6B00?style=for-the-badge)](https://sih.gov.in)
 [![PS ID](https://img.shields.io/badge/PS%20ID-SIH26100-1A365D?style=for-the-badge)](https://sih.gov.in)
 [![Category](https://img.shields.io/badge/Category-Software-046A38?style=for-the-badge)](https://sih.gov.in)
-[![Status](https://img.shields.io/badge/Status-Design%20%26%20Build-8B5CF6?style=for-the-badge)](#roadmap)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/SHASHWATPANDEYOFFCOG/SATYAPAN/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/SHASHWATPANDEYOFFCOG/SATYAPAN/actions/workflows/ci.yml)
 
 </div>
 
@@ -147,9 +148,9 @@ class SourceAdapter(Protocol):
 
 ---
 
-## Runtime modes — the honest part
+## Runtime modes
 
-Several of the sixteen sources require a formal memorandum, an API key, or a GSP licence that a student team cannot obtain. **We do not fake them.** Every adapter runs in one of three modes, selected by configuration:
+Several of the sixteen sources require a formal memorandum, an API key or a GSP licence that only an onboarded institution can obtain. **They are never faked.** Every adapter runs in one of three modes, selected by configuration:
 
 | Mode | Behaviour |
 |---|---|
@@ -306,7 +307,7 @@ Second-order effects: preliminary scrutiny and technical evaluation account for 
 
 ---
 
-## Roadmap
+## Adoption plan
 
 | Horizon | Move |
 |---|---|
@@ -322,6 +323,7 @@ Second-order effects: preliminary scrutiny and technical evaluation account for 
 ```
 .
 ├── README.md
+├── apps/web/                # officer workbench (Next.js): dashboard, case review, evidence, analytics
 ├── docs/
 │   ├── ARCHITECTURE.md      # seven layers, six engines, bi-temporal model, sequence
 │   ├── SCORING.md           # trust tiers, compliance score, coverage, risk matrix
